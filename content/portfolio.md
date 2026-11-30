@@ -12,7 +12,7 @@
 
 1. GEOINFII-6 Produire un travail qu'une autre personne peut reprendre et reproduire, au moins approximativement
 2. GEOINFII-2 Chercher, évaluer et sélectionner des géodonnées ouvertes
-3. Paleon-3 Décrire et déterminer un spécimen selon une démarche rigoureuse
+3. PALEON-3 Décrire et déterminer un spécimen selon une démarche rigoureuse
 4. GEOLSTRU-1 Décrire et classer les structures tectoniques et leurs mécanismes de formation
 5. Faire un backflif
 
