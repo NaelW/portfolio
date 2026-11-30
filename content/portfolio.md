@@ -24,7 +24,7 @@
 
 | Compétence (réf. + intitulé) | La preuve (quoi, quand, sous quelle forme) | Ce que j'ai décidé (un choix, et pourquoi) | Écrit, audio, images, etc. (où la retrouver, ou perdue) | 
 |---|---|---|---|
-| *GEOINFII-2* | Projet d'analyse des zones inondables de Sierre (2026). Recherche et sélection de données ouvertes : zones inondables, bâtiments, hydrographie et MNT| J'ai retenu les jeux de données les plus récents et compatibles entre eux afin de limiter les erreurs liées à la résolution ou au système de coordonées. |  |
+| **GEOINFII-2** | Projet d'analyse des zones inondables de Sierre (2026). Recherche et sélection de données ouvertes : zones inondables, bâtiments, hydrographie et MNT| J'ai retenu les jeux de données les plus récents et compatibles entre eux afin de limiter les erreurs liées à la résolution ou au système de coordonées. |  |
 | Compétence 2  |  |  |  |
 |  Compétence 3 |  |  |  |
 |  Compétence 4 (hors cursus) |  |  |  |
