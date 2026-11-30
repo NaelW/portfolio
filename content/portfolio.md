@@ -10,11 +10,11 @@
 
 *Celles que tu reconnais, pas celles que tu devrais avoir. La référence suffit, par ex. TELEDE-3, avec trois mots d'intitulé.*
 
-1. 
-2. 
-3. 
-4. 
-5. 
+1. GEOINFII-6 Produire un travail qu'une autre personne peut reprendre et reproduire, au moins approximativement
+2. GEOINFII-2 Chercher, évaluer et sélectionner des géodonnées ouvertes
+3. GEOINII-4 Mobiliser des méthodes de base s'analyse spatiale et de science des données
+4. GEOINF-1 Automatiser des traitements géospatiaux par la programmation et les logiciels SIG
+5. GEOINII-5 Conduire un projet de programmation et d'analyse spatiale en autonomie sur un semestre
 
 ---
 
