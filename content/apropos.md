@@ -1,6 +1,6 @@
 # À propos
 
-```{image} ./img/bogoss.png
+```{image} ./img/bogoss.png 
 :alt: Photo de profil
 :class: bg-primary mb-1
 :width: 200px
