@@ -11,7 +11,7 @@ L’analyse est volontairement restreinte à la plaine du Rhône et particulièr
 
 La question de recherche est la suivante : 
 L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ? 
- (<img width="2028" height="1413" alt="fig1_danger_observe" src="https://github.com/user-attachments/assets/1c78beb1-365c-4b07-b3af-52c52c1d0ceb" /> 4)
+ <img width="2028" height="1413" alt="fig1_danger_observe" src="https://github.com/user-attachments/assets/1c78beb1-365c-4b07-b3af-52c52c1d0ceb" /> 
 | Hypothèse | Attente après exploration des données |
 | --- | --- |
 | 1. Les basses altitudes sont plus exposées | L'exploration montre un effet de seuil plutôt que progressif : la part de cellules en danger est d'environ 85 à 90 % sous 520 m et presque nulle au-dessus de 540 m. L'altitude devrait donc être la variable dominante (ρ de Spearman avec le danger : −0,67). |
