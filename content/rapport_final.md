@@ -6,13 +6,17 @@ Naël Wartenweiler · Géoinformatique II (UNIL) · décembre 2026
 
 L'altitude, la pente et la distance au Rhône permettent de prédire assez bien si un secteur de la plaine de Sierre se trouve en zone de danger hydrologique : sur des secteurs que le modèle n'a jamais vus, une forêt aléatoire classe correctement 87 % des cellules de 100 m, contre 62 % pour un modèle qui prédirait « danger » partout.
 
-**Contexte.** Les crues sont un risque naturel majeur dans la vallée du Rhône. Avec le réchauffement climatique et l'évolution des régimes hydrologiques alpins, savoir quels secteurs sont exposés est important pour l'aménagement du territoire et la prévention des risques. L'analyse est limitée à la plaine du Rhône de la commune de Sierre : les versants sont exclus, car les dangers y sont surtout liés aux torrents latéraux et non au Rhône, ce qui rendrait la variable « distance au Rhône » peu pertinente.
+**Contexte.** 
+Les crues sont un risque naturel majeur dans la vallée du Rhône. Avec le réchauffement climatique et l'évolution des régimes hydrologiques alpins, savoir quels secteurs sont exposés est important pour l'aménagement du territoire et la prévention des risques. L'analyse est limitée à la plaine du Rhône de la commune de Sierre : les versants sont exclus, car les dangers y sont surtout liés aux torrents latéraux et non au Rhône, ce qui rendrait la variable « distance au Rhône » peu pertinente.
 
-**Question de recherche.** L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ?
+**Question de recherche.** 
+L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ?
 
-**Objectifs.** Construire un tableau d'analyse (une cellule de 100 m par ligne) à partir de géodonnées ouvertes ; ajuster un modèle de classification binaire ; l'évaluer sur des secteurs non utilisés pour l'entraînement ; analyser ses résidus ; cartographier ses prédictions et quantifier leurs incertitudes.
+**Objectifs.** 
+Construire un tableau d'analyse (une cellule de 100 m par ligne) à partir de géodonnées ouvertes ; ajuster un modèle de classification binaire ; l'évaluer sur des secteurs non utilisés pour l'entraînement ; analyser ses résidus ; cartographier ses prédictions et quantifier leurs incertitudes.
 
-**Plan d'étude et visualisations.** Figure 1 : carte des zones de danger observées (variable à expliquer). Figure 2 : carte de la probabilité de danger et des classes prédites. Figure 3 : carte des résidus. Figure 4 : importance des variables. Les cartes comportent titre, légende, échelle, flèche du nord, sources, auteur et date.
+**Plan d'étude et visualisations.** 
+Figure 1 : carte des zones de danger observées (variable à expliquer). Figure 2 : carte de la probabilité de danger et des classes prédites. Figure 3 : carte des résidus. Figure 4 : importance des variables. Les cartes comportent titre, légende, échelle, flèche du nord, sources, auteur et date.
 
 **Hypothèses, ajustées après l'analyse des géodonnées.**
 
