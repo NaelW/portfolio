@@ -68,7 +68,7 @@ Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la Random F
 
 *Tableau 1. Métriques sur le jeu de test (27 blocs). Les intervalles de confiance sont décrits dans la section Incertitudes.*
 
-L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
+L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (figure 4). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
 
 La figure 2 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
 
