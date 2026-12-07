@@ -4,13 +4,13 @@ Naël Wartenweiler · Géoinformatique II (UNIL) · Dec 7, 2026 · @Naël
 
 ## 2.1 Contexte et objectifs
 
-Ce projet teste si trois variables topographiques simples, l'altitude, la pente et la distance au Rhône, permettent de retrouver la carte cantonale des dangers hydrologiques dans la plaine de Sierre. Il s'inscrit dans le cours de géoinformatique : une chaîne de pré-traitements dans QGIS, puis un modèle de classification dans un notebook Python.
+Les inondations constituent un risque naturel important dans la vallée du Rhône.
+Dans un contexte de réchauffement climatique et d'évolution des régimes hydrologiques alpins, identifier les secteurs potentiellement exposés aux inondations devient un enjeux important pour l'aménagement du territoire et la prévention des risques. Plusieurs facteurs environnementaux peuvent influencer ces zones exposés, notamment l'altitude, la pente et la proximité du Rhône.
+Ce projet a pour objectif d'évaluer dans quelle mesure ces variables permettent d'expliquer la présence de zones de danger hydrologique dans la plaine de Sierre.
+L’analyse est volontairement restreinte à la plaine du Rhône et particulièrement à Sierre afin d’étudier les processus d’inondation directement liés au Rhône. Les secteurs de versant sont exclus car les dangers hydrologiques y sont principalement associés aux torrents latéraux
 
-Les crues du Rhône sont un enjeu récurrent de l'aménagement en Valais, et le changement climatique modifie le régime des cours d'eau alpins. Je me limite à la plaine de la commune de Sierre. Les versants sont exclus : les dangers y viennent surtout de torrents latéraux, pour lesquels une distance au Rhône n'a pas de sens physique.
-
-La question de recherche est la suivante : l'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ? Concrètement, je construis un tableau dont chaque ligne est une cellule de 100 m, j'ajuste un classifieur binaire, je l'évalue sur des secteurs écartés de l'entraînement, j'examine ses résidus et je quantifie l'incertitude des résultats. Quatre figures accompagnent le texte : les dangers observés (figure 1), la probabilité prédite (figure 2), les résidus (figure 3) et l'importance des variables (figure 4).
-
-J'avais formulé quatre hypothèses avant l'analyse. Je les ai ajustées après avoir exploré les géodonnées (cartes, corrélations de Spearman avec le danger, part de cellules en danger par classe d'altitude), mais avant d'ajuster le modèle. Elles sont confrontées aux résultats dans la partie 3.
+La question de recherche est la suivante : 
+L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ? 
 
 | Hypothèse | Attente après exploration des données |
 | --- | --- |
@@ -37,21 +37,26 @@ Je n'utilise que la couche des dangers liés au Rhône. Celle des cours d'eau la
 
 ### Chaîne de pré-traitements
 
-Le modèle graphique `chaine_pretraitement_sierre.model3` part de quatre entrées : l'hydrographie, le polygone de la plaine (dessiné à la main sur l'orthophoto et OpenStreetMap, puis découpé dans la limite communale), le MNT fusionné (40 tuiles swissALTI3D) et les dangers bruts. La distance au Rhône s'obtient en extrayant le Rhône de l'hydrographie (`"NAME" = 'Rhône'`), en le rastérisant à 2 m, puis en calculant la proximité en mètres. L'altitude vient du MNT découpé par la plaine, et la pente est calculée en degrés sur ce même MNT. Les dangers sont découpés par la plaine et reprojetés de EPSG:3857 vers EPSG:2056.
+Le modèle graphique `chaine_pretraitement_sierre.model3` part de quatre entrées : l'hydrographie, le polygone de la plaine (dessiné à la main sur l'orthophoto et OpenStreetMap, puis découpé dans la limite communale), le MNT fusionné (40 tuiles swissALTI3D) et les dangers bruts. 
+La distance au Rhône s'obtient en extrayant le Rhône de l'hydrographie (`"NAME" = 'Rhône'`), en le rastérisant à 2 m, puis en calculant la proximité en mètres. 
+L'altitude vient du MNT découpé par la plaine, et la pente est calculée en degrés sur ce même MNT. 
+Les dangers sont découpés par la plaine et reprojetés de EPSG:3857 vers EPSG:2056.
 
-Une grille de points tous les 100 m, limitée à la plaine, donne 1 521 cellules. J'y prélève l'altitude, la pente et la distance au point central de chaque cellule, puis je joins la couche des dangers par localisation. La variable `danger` vaut 1 si le degré de danger est non nul, et 0 pour les 81 cellules « non exposées » comme pour les 586 cellules hors des zones cartographiées. J'ai vérifié que le modèle graphique redonne exactement le résultat de ma chaîne faite à la main.
+Une grille de points tous les 100 m, limitée à la plaine, donne 1 521 cellules. L'altitude, la pente et la distance y sont prélevés au point central de chaque cellule, puis y est jointe la couche des dangers par localisation. La variable `danger` vaut 1 si le degré de danger est non nul, et 0 pour les 81 cellules « non exposées » comme pour les 586 cellules hors des zones cartographiées. 
+J'ai vérifié que le modèle graphique redonne exactement le résultat de ma chaîne faite à la main.
 
 La chaîne combine préparation des données (découpage, extraction, reprojection, grille), analyse spatiale (proximité, pente) et superposition (prélèvement, jointure). Son schéma figure en annexe.
 
 ### Modèle et évaluation
 
-Le modèle est une forêt aléatoire de classification (300 arbres, profondeur maximale de 8, au moins 5 cellules par feuille, graine fixée à 42). Je l'ai retenue parce qu'elle représente bien les effets de seuil, que l'on pressent pour l'altitude, et qu'elle fournit une importance relative des variables. Je ne compare pas plusieurs algorithmes : j'ai préféré un seul modèle correctement évalué. Il est confronté à un modèle naïf qui prédit « danger » partout, ce qui fixe le niveau minimal à dépasser. Deux cellules sans valeur de MNT (altitude de 0 m) sont retirées avant l'ajustement.
+Le modèle est une Random Forest de classification (300 arbres, profondeur maximale de 8, au moins 5 cellules par feuille, graine fixée à 42). Je l'ai retenue parce qu'elle représente bien les effets de seuil, que l'on pressent pour l'altitude, et qu'elle fournit une importance relative des variables les unes par rapport aux autres. Je ne compare pas plusieurs algorithmes : j'ai préféré un seul modèle correctement évalué. Il est confronté à un modèle naïf qui prédit « danger » partout, ce qui fixe le niveau minimal à dépasser. Deux cellules sans valeur de MNT (altitude de 0 m) sont retirées avant l'ajustement.
 
-Des cellules voisines se ressemblent. Avec un tirage cellule par cellule, des voisines se retrouveraient dans l'entraînement et dans le test, ce qui gonflerait les scores. Je découpe donc la plaine en blocs de 500 m × 500 m et je tire des blocs entiers : 70 % pour l'entraînement (62 blocs, 1 049 cellules) et 30 % pour le test (27 blocs, 470 cellules). Les métriques sont l'exactitude, la précision, la sensibilité, le F1 et l'AUC, avec un seuil de 0,5.
+Certaines cellules voisines se ressemblent. 
+Avec un tirage cellule par cellule, des voisines se retrouvent dans l'entraînement et dans le test, ce qui gonfle les scores. J'ai donc découpé la plaine en blocs de 500 m × 500 m et je tire des blocs entiers : 70 % pour l'entraînement (62 blocs, 1 049 cellules) et 30 % pour le test (27 blocs, 470 cellules). Les métriques sont l'exactitude, la précision, la sensibilité, le F1 et l'AUC, avec un seuil de 0,5.
 
 ## 2.3 Résultats
 
-Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la forêt aléatoire dépasse nettement le modèle naïf (tableau 1). Elle retrouve presque toutes les zones de danger (sensibilité de 0,98), mais se trompe surtout dans l'autre sens : 57 cellules hors danger sont prédites en danger, contre seulement 6 zones de danger manquées.
+Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la Random Forest dépasse nettement le modèle naïf (tableau 1). Elle retrouve presque toutes les zones de danger (sensibilité de 0,98), mais se trompe surtout dans l'autre sens : 57 cellules hors danger sont prédites en danger, contre seulement 6 zones de danger manquées.
 
 | Métrique (seuil 0,5) | Forêt aléatoire | IC à 95 % | Modèle naïf |
 | --- | --- | --- | --- |
@@ -63,7 +68,7 @@ Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la forêt a
 
 *Tableau 1. Métriques sur le jeu de test (27 blocs). Les intervalles de confiance sont décrits dans la section Incertitudes.*
 
-L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (figure 4). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
+L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (<img width="2028" height="1413" alt="fig1_danger_observe" src="https://github.com/user-attachments/assets/1c78beb1-365c-4b07-b3af-52c52c1d0ceb" /> 4). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
 
 La figure 2 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
 
