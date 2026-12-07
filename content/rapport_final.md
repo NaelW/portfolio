@@ -141,5 +141,4 @@ Les données sources sont ouvertes (swisstopo, SITValais) et référencées par 
 
 ## Annexe : schéma de la chaîne de pré-traitements
 
-
 <img width="716" height="403" alt="image" src="https://github.com/user-attachments/assets/e22e9748-ac5e-4438-856d-9276a3c7d8f9" />
