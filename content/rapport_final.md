@@ -11,7 +11,7 @@ L’analyse est volontairement restreinte à la plaine du Rhône et particulièr
 
 La question de recherche est la suivante : 
 L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ? 
-
+ (<img width="2028" height="1413" alt="fig1_danger_observe" src="https://github.com/user-attachments/assets/1c78beb1-365c-4b07-b3af-52c52c1d0ceb" /> 4)
 | Hypothèse | Attente après exploration des données |
 | --- | --- |
 | 1. Les basses altitudes sont plus exposées | L'exploration montre un effet de seuil plutôt que progressif : la part de cellules en danger est d'environ 85 à 90 % sous 520 m et presque nulle au-dessus de 540 m. L'altitude devrait donc être la variable dominante (ρ de Spearman avec le danger : −0,67). |
@@ -68,7 +68,7 @@ Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la Random F
 
 *Tableau 1. Métriques sur le jeu de test (27 blocs). Les intervalles de confiance sont décrits dans la section Incertitudes.*
 
-L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (<img width="2028" height="1413" alt="fig1_danger_observe" src="https://github.com/user-attachments/assets/1c78beb1-365c-4b07-b3af-52c52c1d0ceb" /> 4). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
+L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
 
 La figure 2 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
 
