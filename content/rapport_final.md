@@ -80,9 +80,16 @@ L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et l
 La figure 2 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
 
 
-<img width="2003" height="1240" alt="fig2_probabilite" src="https://github.com/user-attachments/assets/015f9fd7-5bb8-4111-9ebb-0d6157b298dc" />
-
-<img width="2028" height="1413" alt="fig2_classes" src="https://github.com/user-attachments/assets/b9723ec6-d229-4a7c-9a74-d935316796a4" />
+<table>
+  <tr>
+    <td width="50%"><img alt="fig2_probabilite" src="https://github.com/user-attachments/assets/015f9fd7-5bb8-4111-9ebb-0d6157b298dc" width="100%"></td>
+    <td width="50%"><img alt="fig2_classes" src="https://github.com/user-attachments/assets/b9723ec6-d229-4a7c-9a74-d935316796a4" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Figure 2a. Probabilité de danger prédite</em></td>
+    <td align="center"><em>Figure 2b. Classes prédites (hors danger / incertain / danger)</em></td>
+  </tr>
+</table>
 
 
 Le résidu est la différence entre l'observation (0 ou 1) et la probabilité prédite (figure 3). Il vaut en moyenne +0,14 pour les cellules en danger, que le modèle sous-estime, et −0,31 pour les autres, qu'il surestime. Les erreurs fortes sont peu nombreuses et paraissent regroupées en bordure des zones de danger ; je ne l'ai pas testé statistiquement. Des facteurs locaux absents du modèle, comme les ouvrages de protection, les cours d'eau latéraux ou la géologie, pourraient l'expliquer.
