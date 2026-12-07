@@ -13,10 +13,9 @@ La question de recherche est la suivante :
 L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ? 
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/1c78beb1-365c-4b07-b3af-52c52c1d0ceb" alt="Figure 1" width="80%"><br>
+  <{image} ./img/fig1_danger_observe.png ><br>
   <em>Figure 1. Zones de danger hydrologique observées dans la plaine de Sierre (variable à expliquer, grille de 100 m).</em>
 </p>
-
  
 | Hypothèse | Attente après exploration des données |
 | --- | --- |
