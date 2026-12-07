@@ -163,7 +163,7 @@ Les données sources sont ouvertes (swisstopo, SITValais) et référencées par 
 
 ## Annexe : schéma de la chaîne de pré-traitements
 
-```{image} ./img/schema_chaine.png
+```{image} ./img/chaîne_de_géotraitements.png
 :alt: Schéma de la chaîne de pré-traitements
 :width: 70%
 :align: center
