@@ -12,10 +12,11 @@ L’analyse est volontairement restreinte à la plaine du Rhône et particulièr
 La question de recherche est la suivante : 
 L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ? 
 
-<p align="center">
-  {image} ./img/fig1_danger_observe.png <br>
-  <em>Figure 1. Zones de danger hydrologique observées dans la plaine de Sierre (variable à expliquer, grille de 100 m).</em>
-</p>
+```{image} ./img/fig1_danger_observe.png
+:alt: Figure 1
+:width: 80%
+:align: center
+```
  
 | Hypothèse | Attente après exploration des données |
 | --- | --- |
@@ -76,10 +77,13 @@ Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la Random F
 L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (figure 4). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
 
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/c2ec7ff2-06a2-46b9-8502-66aa437cd023" alt="Figure 2" width="70%"><br>
-  <em>Figure 2. Importance des variables dans la Random Forest.</em>
-</p>
+```{image} ./img/fig4_importance.png
+:alt: Figure 2
+:width: 70%
+:align: center
+```
+
+*Figure 2. Importance des variables dans la Random Forest.*
 
 
 La figure 2 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
@@ -100,10 +104,13 @@ La figure 2 montre une probabilité de danger maximale le long du Rhône et dans
 Le résidu est la différence entre l'observation (0 ou 1) et la probabilité prédite (figure 3). Il vaut en moyenne +0,14 pour les cellules en danger, que le modèle sous-estime, et −0,31 pour les autres, qu'il surestime. Les erreurs fortes sont peu nombreuses et paraissent regroupées en bordure des zones de danger ; je ne l'ai pas testé statistiquement. Des facteurs locaux absents du modèle, comme les ouvrages de protection, les cours d'eau latéraux ou la géologie, pourraient l'expliquer.
 
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/aea6ce3f-4e60-46f3-9d7d-7166087c2889" alt="Figure 4" width="80%"><br>
-  <em>Figure 4. Résidus de la Random Forest sur le jeu de test (rouge : danger sous-estimé ; bleu : fausse alerte).</em>
-</p>
+```{image} ./img/fig3_residus.png
+:alt: Figure 4
+:width: 80%
+:align: center
+```
+
+*Figure 4. Résidus de la Random Forest sur le jeu de test (rouge : danger sous-estimé ; bleu : fausse alerte).*
 
 
 ### Retour sur les hypothèses
@@ -156,8 +163,12 @@ Les données sources sont ouvertes (swisstopo, SITValais) et référencées par 
 
 ## Annexe : schéma de la chaîne de pré-traitements
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/e22e9748-ac5e-4438-856d-9276a3c7d8f9" alt="Schéma de la chaîne de pré-traitements" width="70%"><br>
-  <em>Schéma de la chaîne de pré-traitements (modèle graphique QGIS).</em>
-</p>
+```{image} ./img/schema_chaine.png
+:alt: Schéma de la chaîne de pré-traitements
+:width: 70%
+:align: center
+```
+
+*Schéma de la chaîne de pré-traitements (modèle graphique QGIS).*
+
 
