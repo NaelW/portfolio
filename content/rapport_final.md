@@ -9,7 +9,7 @@ L'altitude, la pente et la distance au Rhône permettent de prédire assez bien 
 **Contexte.** 
 Les crues sont un risque naturel majeur dans la vallée du Rhône. Avec le réchauffement climatique et l'évolution des régimes hydrologiques alpins, savoir quels secteurs sont exposés est important pour l'aménagement du territoire et la prévention des risques. L'analyse est limitée à la plaine du Rhône de la commune de Sierre : les versants sont exclus, car les dangers y sont surtout liés aux torrents latéraux et non au Rhône, ce qui rendrait la variable « distance au Rhône » peu pertinente.
 
-**Question de recherche.** 
+**Question de recherche.**  
 L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ?
 
 **Objectifs.** 
