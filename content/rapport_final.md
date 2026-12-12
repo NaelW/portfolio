@@ -28,8 +28,6 @@ L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'app
 
 Ces attentes viennent de l'exploration des données (figure 2).
 
-Ces attentes viennent de l'exploration des données (figure 2).
-
 ```{image} ./img/correlations.png
 :alt: Figure 2
 :width: 90%
