@@ -75,7 +75,7 @@ Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la Random F
 
 *Tableau 1. Métriques sur le jeu de test (27 blocs). Les intervalles de confiance sont décrits dans la section Incertitudes.*
 
-L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (figure 4). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
+L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (figure 2). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
 
 
 ```{image} ./img/fig4_importance.png
@@ -87,7 +87,7 @@ L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et l
 *Figure 2. Importance des variables dans la Random Forest.*
 
 
-La figure 2 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
+La figure 3 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
 
 
 <table>
@@ -102,7 +102,7 @@ La figure 2 montre une probabilité de danger maximale le long du Rhône et dans
 </table>
 
 
-Le résidu est la différence entre l'observation (0 ou 1) et la probabilité prédite (figure 3). Il vaut en moyenne +0,14 pour les cellules en danger, que le modèle sous-estime, et −0,31 pour les autres, qu'il surestime. Les erreurs fortes sont peu nombreuses et paraissent regroupées en bordure des zones de danger ; je ne l'ai pas testé statistiquement. Des facteurs locaux absents du modèle, comme les ouvrages de protection, les cours d'eau latéraux ou la géologie, pourraient l'expliquer.
+Le résidu est la différence entre l'observation (0 ou 1) et la probabilité prédite (figure 4). Il vaut en moyenne +0,14 pour les cellules en danger, que le modèle sous-estime, et −0,31 pour les autres, qu'il surestime. Les erreurs fortes sont peu nombreuses et paraissent regroupées en bordure des zones de danger ; je ne l'ai pas testé statistiquement. Des facteurs locaux absents du modèle, comme les ouvrages de protection, les cours d'eau latéraux ou la géologie, pourraient l'expliquer.
 
 
 ```{image} ./img/fig3_residus.png
