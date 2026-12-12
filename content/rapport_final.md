@@ -17,6 +17,7 @@ L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'app
 :width: 80%
 :align: center
 ```
+*Figure 1. Zones de danger hydrologiques dans la plaine du Rhône, commune de Sierre.*
  
 | Hypothèse | Attente après exploration des données |
 | --- | --- |
