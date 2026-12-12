@@ -26,6 +26,18 @@ L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'app
 | 3. La proximité du Rhône augmente la probabilité de danger | Corrélation négative modérée avec le danger (ρ = −0,40) ; effet attendu secondaire par rapport à l'altitude. |
 | 4. Les trois variables ensemble prédisent bien la zone de danger | Le modèle doit faire nettement mieux qu'un modèle naïf qui répondrait toujours « danger », la classe en danger étant la plus fréquente. |
 
+Ces attentes viennent de l'exploration des données (figure 2).
+
+Ces attentes viennent de l'exploration des données (figure 2).
+
+```{image} ./img/correlations.png
+:alt: Figure 2
+:width: 90%
+:align: center
+```
+
+*Figure 2. Corrélations de Spearman entre les variables (à gauche) et part de cellules en danger selon l'altitude (à droite).*
+
 ## 2.2 Méthodologie
 
 Les couches sont reprojetées en CH1903+ / LV95 (EPSG:2056) pour l'analyse ; le tableau indique leur système d'origine. Les pré-traitements sont faits dans QGIS puis automatisés dans un modèle graphique ; la modélisation se fait dans un notebook Python.
@@ -61,6 +73,14 @@ Le modèle est une Random Forest de classification (300 arbres, profondeur maxim
 Certaines cellules voisines se ressemblent. 
 Avec un tirage cellule par cellule, des voisines se retrouvent dans l'entraînement et dans le test, ce qui gonfle les scores. J'ai donc découpé la plaine en blocs de 500 m × 500 m et je tire des blocs entiers : 70 % pour l'entraînement (62 blocs, 1 049 cellules) et 30 % pour le test (27 blocs, 470 cellules). Les métriques sont l'exactitude, la précision, la sensibilité, le F1 et l'AUC, avec un seuil de 0,5.
 
+```{image} ./img/blocs_entrainement_test.png
+:alt: Figure 3
+:width: 80%
+:align: center
+```
+
+*Figure 3. Découpage de la plaine en blocs de 500 m : entraînement (1 049 cellules) et test (470 cellules).*
+
 ## 2.3 Résultats
 
 Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la Random Forest dépasse nettement le modèle naïf (tableau 1). Elle retrouve presque toutes les zones de danger (sensibilité de 0,98), mais se trompe surtout dans l'autre sens : 57 cellules hors danger sont prédites en danger, contre seulement 6 zones de danger manquées.
@@ -84,7 +104,7 @@ L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et l
 :align: center
 ```
 
-*Figure 2. Importance des variables dans la Random Forest.*
+*Figure 4. Importance des variables dans la Random Forest.*
 
 
 La figure 3 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
@@ -96,8 +116,8 @@ La figure 3 montre une probabilité de danger maximale le long du Rhône et dans
     <td width="50%"><img alt="fig2_classes" src="https://github.com/user-attachments/assets/b9723ec6-d229-4a7c-9a74-d935316796a4" width="100%"></td>
   </tr>
   <tr>
-    <td align="center"><em>Figure 2a. Probabilité de danger prédite</em></td>
-    <td align="center"><em>Figure 2b. Classes prédites (hors danger / incertain / danger)</em></td>
+    <td align="center"><em>Figure 5a. Probabilité de danger prédite</em></td>
+    <td align="center"><em>Figure 5b. Classes prédites (hors danger / incertain / danger)</em></td>
   </tr>
 </table>
 
@@ -111,7 +131,7 @@ Le résidu est la différence entre l'observation (0 ou 1) et la probabilité pr
 :align: center
 ```
 
-*Figure 4. Résidus de la Random Forest sur le jeu de test (rouge : danger sous-estimé ; bleu : fausse alerte).*
+*Figure 6. Résidus de la Random Forest sur le jeu de test (rouge : danger sous-estimé ; bleu : fausse alerte).*
 
 
 ### Retour sur les hypothèses
