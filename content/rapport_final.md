@@ -167,8 +167,7 @@ Ce travail est donc exploratoire : il éclaire les variables qui structurent la 
 
 ## 2.4 Données et métadonnées
 
-Le projet complet est empaqueté dans une archive de moins de 2 Go : [télécharger nael_wartenweiler_projet.zip]([COLLE_ICI_TON_LIEN_ONEDRIVE](https://unils-my.sharepoint.com/:u:/r/personal/nael_wartenweiler_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fnael%5Fwartenweiler%5Funil%5Fch%2FDocuments%2Fnael%5Fwartenweiler%5Fprojet%2Ezip&parent=%2Fpersonal%2Fnael%5Fwartenweiler%5Funil%5Fch%2FDocuments&share=cQpE3hwEAE2JQpFxD%5FsUfPlnEgUDCPQLKzM2YIIPQ4xAMq%2DIdw)). Le code et le rapport sont publiés sur le site GitHub Pages du projet : [https://naelw.github.io/portfolio/](https://naelw.github.io/portfolio/).
-
+Le projet complet est empaqueté dans une archive de moins de 2 Go : [télécharger nael_wartenweiler_projet.zip](https://unils-my.sharepoint.com/:u:/r/personal/nael_wartenweiler_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fnael%5Fwartenweiler%5Funil%5Fch%2FDocuments%2Fnael%5Fwartenweiler%5Fprojet%2Ezip&parent=%2Fpersonal%2Fnael%5Fwartenweiler%5Funil%5Fch%2FDocuments&share=cQpE3hwEAE2JQpFxD%5FsUfPlnEgUDCPQLKzM2YIIPQ4xAMq%2DIdw). Le code et le rapport sont publiés sur le site GitHub Pages du projet : [https://naelw.github.io/portfolio/](https://naelw.github.io/portfolio/).
 | Élément | Contenu |
 | --- | --- |
 | `Projet_Sierre.gpkg` | couches vectorielles du projet, nommées `source_`, `temp_`, `input_` et `results_` |
