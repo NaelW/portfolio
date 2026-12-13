@@ -5,9 +5,9 @@ Naël Wartenweiler · Géoinformatique II (UNIL) · 13 Décembre 2026
 ## 2.1 Contexte et objectifs
 
 Les inondations constituent un risque naturel important dans la vallée du Rhône.
-Dans un contexte de réchauffement climatique et d'évolution des régimes hydrologiques alpins, identifier les secteurs potentiellement exposés aux inondations devient un enjeux important pour l'aménagement du territoire et la prévention des risques. Plusieurs facteurs environnementaux peuvent influencer ces zones exposés, notamment l'altitude, la pente et la proximité du Rhône.
+Dans un contexte de réchauffement climatique et d'évolution des régimes hydrologiques alpins, identifier les secteurs potentiellement exposés aux inondations devient un enjeu important pour l'aménagement du territoire et la prévention des risques. Plusieurs facteurs environnementaux peuvent influencer ces zones exposées, notamment l'altitude, la pente et la proximité du Rhône.
 Ce projet a pour objectif d'évaluer dans quelle mesure ces variables permettent d'expliquer la présence de zones de danger hydrologique dans la plaine de Sierre.
-L’analyse est volontairement restreinte à la plaine du Rhône et particulièrement à Sierre afin d’étudier les processus d’inondation directement liés au Rhône. Les secteurs de versant sont exclus car les dangers hydrologiques y sont principalement associés aux torrents latéraux
+L’analyse est volontairement restreinte à la plaine du Rhône et particulièrement à Sierre afin d’étudier les processus d’inondation directement liés au Rhône. Les secteurs de versant sont exclus car les dangers hydrologiques y sont principalement associés aux torrents latéraux.
 
 La question de recherche est la suivante : 
 L'altitude, la pente et la distance au Rhône permettent-elles de prédire l'appartenance d'un secteur de la plaine de Sierre à une zone de danger hydrologique ? 
@@ -59,7 +59,7 @@ La distance au Rhône s'obtient en extrayant le Rhône de l'hydrographie (`"NAME
 L'altitude vient du MNT découpé par la plaine, et la pente est calculée en degrés sur ce même MNT. 
 Les dangers sont découpés par la plaine et reprojetés de EPSG:3857 vers EPSG:2056.
 
-Une grille de points tous les 100 m, limitée à la plaine, donne 1 521 cellules. L'altitude, la pente et la distance y sont prélevés au point central de chaque cellule, puis y est jointe la couche des dangers par localisation. La variable `danger` vaut 1 si le degré de danger est non nul, et 0 pour les 81 cellules « non exposées » comme pour les 586 cellules hors des zones cartographiées. 
+Une grille de points tous les 100 m, limitée à la plaine, donne 1 521 cellules, dont 2 sont écartées car leur altitude est nulle : 1 519 cellules sont utilisées. L'altitude, la pente et la distance y sont prélevés au point central de chaque cellule, puis y est jointe la couche des dangers par localisation. La variable `danger` vaut 1 si le degré de danger est non nul, et 0 pour les 81 cellules « non exposées » comme pour les 586 cellules hors des zones cartographiées. 
 J'ai vérifié que le modèle graphique redonne exactement le résultat de ma chaîne faite à la main.
 
 La chaîne combine préparation des données (découpage, extraction, reprojection, grille), analyse spatiale (proximité, pente) et superposition (prélèvement, jointure). Son schéma figure en annexe.
@@ -69,7 +69,7 @@ La chaîne combine préparation des données (découpage, extraction, reprojecti
 Le modèle est une Random Forest de classification (300 arbres, profondeur maximale de 8, au moins 5 cellules par feuille, graine fixée à 42). Je l'ai retenue parce qu'elle représente bien les effets de seuil, que l'on pressent pour l'altitude, et qu'elle fournit une importance relative des variables les unes par rapport aux autres. Je ne compare pas plusieurs algorithmes : j'ai préféré un seul modèle correctement évalué. Il est confronté à un modèle naïf qui prédit « danger » partout, ce qui fixe le niveau minimal à dépasser. Deux cellules sans valeur de MNT (altitude de 0 m) sont retirées avant l'ajustement.
 
 Certaines cellules voisines se ressemblent. 
-Avec un tirage cellule par cellule, des voisines se retrouvent dans l'entraînement et dans le test, ce qui gonfle les scores. J'ai donc découpé la plaine en blocs de 500 m × 500 m et je tire des blocs entiers : 70 % pour l'entraînement (62 blocs, 1 049 cellules) et 30 % pour le test (27 blocs, 470 cellules). Les métriques sont l'exactitude, la précision, la sensibilité, le F1 et l'AUC, avec un seuil de 0,5.
+Avec un tirage cellule par cellule, des voisines se retrouvent dans l'entraînement et dans le test, ce qui gonfle les scores. J'ai donc découpé la plaine en blocs de 500 m × 500 m (figure 3) et je tire des blocs entiers : 70 % pour l'entraînement (62 blocs, 1 049 cellules) et 30 % pour le test (27 blocs, 470 cellules). Les métriques sont l'exactitude, la précision, la sensibilité, le F1 et l'AUC, avec un seuil de 0,5.
 
 ```{image} ./img/blocs_entrainement_test.png
 :alt: Figure 3
@@ -93,7 +93,7 @@ Sur les 470 cellules du jeu de test, que le modèle n'a jamais vues, la Random F
 
 *Tableau 1. Métriques sur le jeu de test (27 blocs). Les intervalles de confiance sont décrits dans la section Incertitudes.*
 
-L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (figure 2). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
+L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et la pente (0,16) (figure 4). Les cellules en danger sont plus basses (altitude médiane de 510 m contre 541 m), plus proches du Rhône (314 m contre 658 m) et plus plates (1,4° contre 6,1°). L'altitude agit comme un seuil plutôt que comme une relation progressive, ce qui justifie le recours à un modèle à arbres.
 
 
 ```{image} ./img/fig4_importance.png
@@ -105,7 +105,7 @@ L'altitude domine (importance de 0,56), devant la distance au Rhône (0,28) et l
 *Figure 4. Importance des variables dans la Random Forest.*
 
 
-La figure 3 montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
+La figure 5a montre une probabilité de danger maximale le long du Rhône et dans le fond de la plaine, qui diminue vers les bordures et les terrains plus élevés. En lisant cette probabilité avec deux seuils (0,3 et 0,7), 56 % des cellules sont en danger probable, 35 % hors danger probable et 9 % incertaines, surtout en bordure des zones de danger. Elle mesure l'appartenance à la zone cartographiée par le canton, pas la probabilité d'une inondation.
 
 
 <table>
@@ -147,7 +147,7 @@ Les quatre hypothèses du point 2.1 sont confirmées, avec deux nuances : la pen
 
 Les métriques du jeu de test dépendent des 27 blocs tirés. Pour quantifier cette incertitude, je calcule un intervalle de confiance à 95 % par bootstrap : je tire 1 000 fois des blocs de test avec remise, je recalcule les cinq métriques à chaque tirage et je retiens les centiles 2,5 et 97,5. Je rééchantillonne des blocs et non des cellules, car des cellules voisines se ressemblent et des intervalles calculés par cellule seraient trop étroits. Le modèle n'est pas réentraîné : l'intervalle reflète donc l'effet du choix des secteurs de test. L'exactitude vaut 0,87 (0,82 à 0,91) et l'AUC 0,91 (0,85 à 0,96). Même à la borne basse, l'exactitude reste très au-dessus du modèle naïf (0,62). La précision est la métrique la plus faible et la plus incertaine (0,83 ; 0,78 à 0,89).
 
-J'ai retenu un intervalle de confiance plutôt qu'un intervalle de prédiction, car la question porte sur la qualité de la relation estimée et non sur la valeur d'une cellule donnée. La carte à trois classes de la figure 2 signale seulement les cellules où le modèle hésite (probabilité entre 0,3 et 0,7). Ces seuils sont un choix de lecture et n'offrent aucune garantie statistique de couverture.
+J'ai retenu un intervalle de confiance plutôt qu'un intervalle de prédiction, car la question porte sur la qualité de la relation estimée et non sur la valeur d'une cellule donnée. La carte à trois classes de la figure 5b signale seulement les cellules où le modèle hésite (probabilité entre 0,3 et 0,7). Ces seuils sont un choix de lecture et n'offrent aucune garantie statistique de couverture.
 
 Du côté de la mesure, swisstopo donne l'altitude du MNT à ±0,3 à ±0,5 m (1 σ). C'est faible face aux 30 m d'écart entre les altitudes médianes des deux classes, mais pas négligeable face à un seuil qui se joue sur quelques mètres entre 520 et 540 m. La distance au Rhône est connue à ±2 m (un pixel), très en dessous de la grille de 100 m. La pente, calculée sur le MNT de 2 m puis lue au point central de chaque cellule, varie beaucoup à petite échelle (talus, bords de chemin) et représente mal la pente moyenne d'une cellule ; je ne la chiffre pas. Enfin, la carte des dangers résulte d'une modélisation hydraulique dont l'incertitude n'est pas documentée.
 
